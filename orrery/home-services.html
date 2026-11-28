@@ -20,7 +20,7 @@
 <div class="kicker">For HVAC, plumbing & home-service owners</div>
 <h1>How much could <span>missed calls</span> be costing your business?</h1>
 <p class="lead">A caller with a broken AC or leaking pipe may not leave a voicemail. Use your own numbers to estimate whether an AI receptionist could cover its monthly cost by capturing more qualified enquiries.</p>
-<div class="actions"><a class="btn" href="https://www.clientager.com/?ref=hayitov" target="_blank" rel="sponsored nofollow noopener">See Clientager plans ↗</a><a class="btn secondary" href="https://www.clientager.com/demo" target="_blank" rel="noopener">Try the live demo ↗</a></div>
+<div class="actions"><a class="btn" href="https://www.clientager.com/?ref=hayitov" target="_blank" rel="sponsored nofollow noopener">See Clientager plans ↗</a><a class="btn secondary" href="https://www.clientager.com/?ref=hayitov" target="_blank" rel="sponsored nofollow noopener">Visit Clientager ↗</a></div>
 <p class="note">Independent referral page by ORRERY. We are not Clientager and do not install or support the product.</p>
 </section>
 <div class="callout"><strong>Why look at HVAC first?</strong><p>Invoca's 2026 benchmark reports that 34% of HVAC callers spoke with a person, compared with 52% across home services. Its figures come from anonymized calls on Invoca's platform and are not a forecast for your company. Your own call logs are the right baseline. <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener">Read the benchmark ↗</a></p></div>
@@ -96,7 +96,7 @@
   const plan=plans[$("plan").value]||plans.starter;
   const engaged=missed*capture;
   const jobs=engaged*booking;
-  const minutes=engaged*duration;
+  const estimatedCallCount=Math.ceil(engaged);\n  const minutes=estimatedCallCount*Math.ceil(duration);
   const topups=Math.ceil(Math.max(0,minutes-plan.minutes)/100);
   const usage=topups*20;
   const cost=plan.price+usage;
@@ -110,7 +110,7 @@
   $("net").textContent=(net<0?"−":"")+money(Math.abs(net));
   $("net").style.color=net>=0?"var(--green)":"var(--red)";
   $("breakeven").textContent=perJob>0?String(breakEven):"—";
-  $("detail").textContent="Estimated calls engaged: "+num(engaged)+" · Estimated call minutes: "+num(minutes)+" · Included plan minutes: "+plan.minutes+" · 100-minute top-ups: "+topups+" ("+money(usage)+")";
+  $("detail").textContent="Expected calls engaged: "+num(engaged)+" · Minutes billed after per-call rounding: "+num(minutes)+" · Included plan minutes: "+plan.minutes+" · 100-minute top-ups: "+topups+" ("+money(usage)+")";
  }
  ["missed","capture","booking","ticket","margin","duration","plan"].forEach(id=>$(id).addEventListener("input",calc));
  calc();
